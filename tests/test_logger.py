@@ -9,3 +9,4 @@ class TestLogger(unittest.TestCase):
         #verify default paths in the config are strings and non-empty
         self.assertTrue(isinstance(config.DB_PATH,str))
         self.assertTrue(isinstance(config.LOG_PATH,str))
+        self.assertEqual(config.CHUNK_SIZE, 1024* 1024)
