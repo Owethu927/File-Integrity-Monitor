@@ -22,7 +22,9 @@ def initialize_database():
     connection.commit()
     connection.close()
 
-    def save_file_record(file_path, file_hash, file_size, last_modified):
+
+
+def save_file_record(file_path, file_hash, file_size, last_modified):
         #save and update a file baseline record
         connection = get_connection()
         cursor = connection.cursor()
@@ -32,8 +34,5 @@ def initialize_database():
         VALUES (?, ?, ?, ?)
     """, (file_path, file_hash, file_size, last_modified))
 
-    connection.commit()
-    connection.close()
-
-
-    def get_all_records():
+        connection.commit()
+        connection.close()
