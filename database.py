@@ -56,3 +56,13 @@ def get_all_records():
         }
 
     return records
+
+def delete_file_record(file_path):
+    # Remove a file record from baseline database
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("DELETE FROM baseline WHERE file_path = ?", (file_path,))
+
+    connection.commit()
+    connection.close()
