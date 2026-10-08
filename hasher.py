@@ -38,3 +38,8 @@ def encrypt_file(source_file, target_file, secret_key):
         "nonce": random_code.hex(),
         "size": os.path.getsize(target_file)
     }
+
+def decrypt_file(encrypted_file, secret_key, random_code_hex):
+    # Check if the encrypted file exists
+    if not os.path.exists(encrypted_file):
+        return False, b""
