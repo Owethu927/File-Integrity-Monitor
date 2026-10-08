@@ -34,3 +34,6 @@ def initialize_database():
 
     connection.commit()
     connection.close()
+
+
+    def get_all_records():
