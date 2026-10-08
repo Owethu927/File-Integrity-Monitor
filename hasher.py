@@ -47,3 +47,16 @@ def decrypt_file(encrypted_file, secret_key, random_code_hex):
     # Re-create encryption engine and convert hex back to bytes
     encryption_engine = AESGCM(secret_key)
     random_code = bytes.fromhex(random_code_hex)
+
+
+    # Read encrypted content
+    with open(encrypted_file, "rb") as file:
+        encrypted_data = file.read()
+
+    try:
+        # Decrypt data and verify safety tag
+        raw_data = encryption_engine.decrypt(random_code, encrypted_data, associated_data=None)
+        return True, raw_data
+    except Exception:
+        # Return False if the file was modified, corrupted, or key is wrong
+        return False, b""
