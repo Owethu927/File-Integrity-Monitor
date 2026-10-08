@@ -13,3 +13,4 @@ def compute_sha256(file_path):
     with open(file_path, "rb") as f:
         while chunk := f.read(config.CHUNK_SIZE):
             sha256.update(chunk)
+    return sha256.hexdigest()
