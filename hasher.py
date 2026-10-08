@@ -29,3 +29,12 @@ def encrypt_file(source_file, target_file, secret_key):
     #we read the unecrypted file content
     with open(source_file, "rb") as file:
         raw_data = file.read()
+    # Encrypt data and write to output file
+    encrypted_data = encryption_engine.encrypt(random_code, raw_data, associated_data=None)
+    with open(target_file, "wb") as file:
+        file.write(encrypted_data)
+
+    return {
+        "nonce": random_code.hex(),
+        "size": os.path.getsize(target_file)
+    }
