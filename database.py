@@ -18,3 +18,6 @@ def initialize_database():
             last_modified REAL NOT NULL
         )
     """)
+
+    connection.commit()
+    connection.close()
