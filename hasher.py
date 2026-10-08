@@ -22,4 +22,10 @@ def constant_time_compare(val1, val2):
 
 
 def encrypt_file(source_file, target_file, secret_key):
-    
+    #creating a encryption tool that will have 12 random byte security code
+    encryption_engine = AESGCM(secret_key)
+    random_code = os.urandom(12)
+
+    #we read the unecrypted file content
+    with open(source_file, "rb") as file:
+        raw_data = file.read()
