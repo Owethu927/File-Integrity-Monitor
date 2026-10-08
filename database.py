@@ -21,3 +21,5 @@ def initialize_database():
 
     connection.commit()
     connection.close()
+
+    def save_file_record(file_path, file_hash, file_size, last_modifiied):
