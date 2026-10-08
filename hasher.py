@@ -14,3 +14,8 @@ def compute_sha256(file_path):
         while chunk := f.read(config.CHUNK_SIZE):
             sha256.update(chunk)
     return sha256.hexdigest()
+
+
+def constant_time_compare(val1, val2):
+    # Compare strings safely in constant time
+    return hmac.compare_digest(val1.lower(), val2.lower())
