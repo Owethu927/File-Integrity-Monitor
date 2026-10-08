@@ -43,3 +43,7 @@ def decrypt_file(encrypted_file, secret_key, random_code_hex):
     # Check if the encrypted file exists
     if not os.path.exists(encrypted_file):
         return False, b""
+
+    # Re-create encryption engine and convert hex back to bytes
+    encryption_engine = AESGCM(secret_key)
+    random_code = bytes.fromhex(random_code_hex)
