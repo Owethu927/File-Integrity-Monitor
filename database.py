@@ -42,3 +42,7 @@ def get_all_records():
      # Load all baseline records into a dictionary
     connection = get_connection()
     cursor = connection.cursor()
+
+    cursor.execute("SELECT file_path, file_hash, file_size, last_modified FROM baseline")
+    rows = cursor.fetchall()
+    connection.close()
