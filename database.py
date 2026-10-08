@@ -46,3 +46,13 @@ def get_all_records():
     cursor.execute("SELECT file_path, file_hash, file_size, last_modified FROM baseline")
     rows = cursor.fetchall()
     connection.close()
+
+    records = {}
+    for row in rows:
+        records[row[0]] = {
+            "file_hash": row[1],
+            "file_size": row[2],
+            "last_modified": row[3]
+        }
+
+    return records
