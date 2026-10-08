@@ -19,3 +19,7 @@ def compute_sha256(file_path):
 def constant_time_compare(val1, val2):
     # Compare strings safely in constant time
     return hmac.compare_digest(val1.lower(), val2.lower())
+
+
+def encrypt_file(source_file, target_file, secret_key):
+    
