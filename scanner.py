@@ -46,4 +46,6 @@ def check_integrity(target_folder):
 
             try:
                 calculate_hash = hasher.compute_sha256(full_file_path)
-    
+                # Check if file existed in our baseline
+                if full_file_path in baseline_records:
+                    saved_hash = baseline_records[full_file_path]["file_hash"]
