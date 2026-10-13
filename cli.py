@@ -34,3 +34,18 @@ def main():
         print(f"[*] Building baseline for: {target}")
         count = scanner.create_baseline(target)
         print(f"[+] Baseline complete! Processed {count} files.")
+
+    #Check Integrity
+    elif args.check:
+        target = os.path.abspath(args.check)
+        if not os.path.exists(target):
+            print(f"Error: Folder '{target}' does not exist.")
+            sys.exit(1)
+
+        print(f"[*] Checking integrity for: {target}")
+        results = scanner.check_integrity(target)
+        
+        print(f"\n--- Scan Results ---")
+        print(f"Modified files : {len(results['modified'])}")
+        print(f"New files      : {len(results['new'])}")
+        print(f"Deleted files  : {len(results['deleted'])}") 
