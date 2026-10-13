@@ -49,3 +49,12 @@ def main():
         print(f"Modified files : {len(results['modified'])}")
         print(f"New files      : {len(results['new'])}")
         print(f"Deleted files  : {len(results['deleted'])}") 
+    #Hash Single File
+    elif args.hash:
+        target = os.path.abspath(args.hash)
+        if not os.path.exists(target):
+            print(f"Error: File '{target}' does not exist.")
+            sys.exit(1)
+
+        file_hash = hasher.compute_sha256(target)
+        print(f"SHA-256 ({target}):\n{file_hash}")
