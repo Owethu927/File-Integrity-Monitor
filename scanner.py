@@ -60,3 +60,10 @@ def check_integrity(target_folder):
                     audit_logger.warning(f"NEW FILE: {full_file_path}")
             except Exception as error:
                 audit_logger.error(f"Failed to scan {full_file_path}: {error}")
+    
+
+    #checking for deleted files
+    for saved_path in baseline_records:
+        if saved_path.startswith(target_absolute_path) and saved_path not in scanner_path:
+            deleted_files.append(saved_path)
+            audit_logger.warning(f"DELETED FILE: {saved_path}")
