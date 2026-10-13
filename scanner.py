@@ -49,3 +49,8 @@ def check_integrity(target_folder):
                 # Check if file existed in our baseline
                 if full_file_path in baseline_records:
                     saved_hash = baseline_records[full_file_path]["file_hash"]
+
+                    # Compare hashes securely in constant time
+                    if not hasher.constant_time_compare(calculated_hash, saved_hash):
+                        modified_files.append(full_file_path)
+                        audit_logger.warning(f"MODIFIED FILE: {full_file_path}")
