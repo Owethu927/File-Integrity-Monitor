@@ -38,5 +38,9 @@ def check_integrity(target_folder):
 
     target_absolute_path = os.path.abspath(target_folder)
 
-    #scan the current files on the disk
+    #Walk through folder and scan current files on disk
+    for current_folder, subdirectories, file_names in os.walk(target_folder):
+        for file_name in file_names:
+            full_file_path = os.path.abspath(os.path.join(current_folder, file_name))
+            scanned_paths.add(full_file_path)
     
