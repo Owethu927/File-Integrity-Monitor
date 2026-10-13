@@ -58,3 +58,10 @@ def main():
 
         file_hash = hasher.compute_sha256(target)
         print(f"SHA-256 ({target}):\n{file_hash}")
+
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    main()
