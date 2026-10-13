@@ -54,3 +54,9 @@ def check_integrity(target_folder):
                     if not hasher.constant_time_compare(calculated_hash, saved_hash):
                         modified_files.append(full_file_path)
                         audit_logger.warning(f"MODIFIED FILE: {full_file_path}")
+                else:
+                    #File is not in baseline, so it's new
+                    new_files.append(full_file_path)
+                    audit_logger.warning(f"NEW FILE: {full_file_path}")
+            except Exception as error:
+                audit_logger.error(f"Failed to scan {full_file_path}: {error}")
