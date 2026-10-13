@@ -67,3 +67,8 @@ def check_integrity(target_folder):
         if saved_path.startswith(target_absolute_path) and saved_path not in scanner_path:
             deleted_files.append(saved_path)
             audit_logger.warning(f"DELETED FILE: {saved_path}")
+    return {
+        "modified": changed_files,
+        "new": added_files,
+        "deleted": removed_files
+    }
