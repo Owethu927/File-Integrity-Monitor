@@ -11,7 +11,22 @@ def create_baseline(target_foldder):
     for current_folder, subdirectories, file_names in os.walk(target_folder):
         for file_name in file_names:
             full_file_path = os.path.abspath(os.path.join(current_folder, file_name))
-            
+
+
+            try:
+                # Calculate file hash and get metadata
+                file_hash = hasher.compute_sha256(full_file_path)
+                file_size = os.path.getsize(full_file_path)
+                last_modified = os.path.getmtime(full_file_path)
+
+                # Save record into database
+                database.save_file_record(full_file_path, file_hash, file_size, last_modified)
+                files_added += 1
+            except Exception as error:
+                audit_logger.error(f"Failed to index {full_file_path}: {error}")
+
+    audit_logger.info(f"Created baseline for {files_added} files in {target_folder}")
+    return files_added            
 
 def check_integrity(target_folder):
     baseline_records = database.get_all_records()
