@@ -24,8 +24,8 @@ def main():
 
 
     #initialize Baseline
-    if args.__init__:
-        target = os.path.abspath(args.__init__)
+    if args.init:
+        target = os.path.abspath(args.init)
         if not os.path.exists(target):
             print(f"Error: Folder '{target}' does not exist.")
             sys.exit(1)

@@ -94,7 +94,7 @@ pip install -r requirements.txt
 All functionality is exposed through `cli.py`:
 
 ```bash
-python cli.py [--init FOLDER | --check FOLDER | --hash FILE]
+python3 cli.py [--init FOLDER | --check FOLDER | --hash FILE]
 ```
 
 | Option | Argument | Description |
@@ -111,7 +111,7 @@ Running `python cli.py` with no arguments prints the help text.
 Do this while the folder is in a **known-good** state.
 
 ```bash
-python cli.py --init /path/to/monitored/folder
+python3 cli.py --init /path/to/monitored/folder
 ```
 
 ```
@@ -124,7 +124,7 @@ python cli.py --init /path/to/monitored/folder
 Run this any time you want to verify nothing has changed.
 
 ```bash
-python cli.py --check /path/to/monitored/folder
+python3 cli.py --check /path/to/monitored/folder
 ```
 
 ```
@@ -154,14 +154,14 @@ SHA-256 (/path/to/file.txt):
 ```bash
 mkdir demo && echo "important data" > demo/config.txt
 
-python cli.py --init demo          # take the baseline
-python cli.py --check demo         # all zeros - nothing changed
+python3 cli.py --init demo          # take the baseline
+python3 cli.py --check demo         # all zeros - nothing changed
 
 echo "tampered" >> demo/config.txt # modify a file
 echo "backdoor"  > demo/shell.sh   # add a file
 rm demo/config.txt                 # (or delete one)
 
-python cli.py --check demo         # changes detected
+python3 cli.py --check demo         # changes detected
 cat fim_audit.log                  # see exactly which files
 ```
 
@@ -268,10 +268,10 @@ The suite uses Python's built-in `unittest` - no extra packages needed.
 
 ```bash
 # Run everything
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 
 # Run a single module
-python -m unittest tests.test_scanner -v
+python3 -m unittest tests.test_scanner -v
 ```
 
 | Test file | Covers |
