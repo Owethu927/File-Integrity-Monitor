@@ -1,5 +1,7 @@
 # File Integrity Monitor (FIM)
 
+VERIFICATION CODE: WTC-6E299CDZ
+
 A lightweight, command-line **File Integrity Monitor** written in Python. It takes a cryptographic "snapshot" (a *baseline*) of every file in a folder, then later re-scans that folder and tells you exactly what changed: which files were **modified**, which are **new**, and which were **deleted**.
 
 File integrity monitoring is a core security control. If an attacker (or a bug, or a careless script) alters, plants, or removes a file, the hash no longer matches the baseline and the change is flagged and written to an audit log.
